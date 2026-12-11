@@ -1,14 +1,19 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=2">
-  <img src="assets/banner-light.svg?v=2" alt="PHLIH — Agent infrastructure, end to end" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=3">
+  <img src="assets/banner-light.svg?v=3" alt="PHLIH — Agent infrastructure, end to end" width="100%">
 </picture>
 
-<br>
+> 在 AI agent 框架的上游修边界问题：流式、会话恢复、限流。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,vue,go,py,nodejs,postgres,docker&theme=dark">
+  <img src="https://skillicons.dev/icons?i=ts,vue,go,py,nodejs,postgres,docker&theme=light" alt="TypeScript, Vue, Go, Python, Node.js, PostgreSQL, Docker" width="360">
+</picture>
 
 <!-- upstream:start -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/upstream-dark.svg">
-  <img src="assets/upstream-light.svg" alt="已合并的上游贡献：11 条 PR，覆盖 7 个项目" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/upstream-dark.svg?v=2">
+  <img src="assets/upstream-light.svg?v=2" alt="已合并的上游贡献：11 条 PR，覆盖 7 个项目" width="100%">
 </picture>
 
 <br>

@@ -1,0 +1,24 @@
+name: bonsai
+
+on:
+  schedule:
+    - cron: "0 3 * * *" # re-grow daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bonsai
+  cancel-in-progress: true
+
+jobs:
+  grow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: egorthinks/git-bonsai@v1
+        with:
+          output-dir: output
+          commit: true
+          commit-message: "chore: tend the bonsai"
