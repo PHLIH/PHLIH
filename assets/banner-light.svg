@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="300" viewBox="0 0 1100 300" role="img" aria-label="PHLIH — Agent infrastructure, end to end">
+  <title>PHLIH — Agent infrastructure, end to end</title>
+  <rect width="1100" height="300" fill="#F8FAFC"/>
+  <rect x="0.5" y="0.5" width="1099" height="299" fill="none" stroke="#E2E8F0"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+    <text x="56" y="66" fill="#475569" font-size="11" font-weight="600" letter-spacing="4.2">PHLIH</text>
+
+    <text x="56" y="130" fill="#0F172A" font-size="46" font-weight="700" letter-spacing="-1">Agent infrastructure,</text>
+    <text x="56" y="182" fill="#0F172A" font-size="46" font-weight="700" letter-spacing="-1">end to end.</text>
+
+    <text x="56" y="226" fill="#475569" font-size="15">上游贡献 AI agent 框架：运行时、LLM 网关、协议适配层。</text>
+
+    <text x="1044" y="104" text-anchor="end" fill="#475569" font-size="12" font-weight="600" letter-spacing="2.2">AGENT RUNTIME</text>
+    <text x="1044" y="136" text-anchor="end" fill="#64748B" font-size="12" font-weight="600" letter-spacing="2.2">LLM GATEWAY</text>
+    <text x="1044" y="168" text-anchor="end" fill="#64748B" font-size="12" font-weight="600" letter-spacing="2.2">PROTOCOL ADAPTERS</text>
+
+    <line x1="56" y1="250" x2="1044" y2="250" stroke="#E2E8F0"/>
+
+    <text x="56" y="274" fill="#64748B" font-size="10.5" font-weight="600" letter-spacing="2.4">TYPESCRIPT · GO · PYTHON · VUE</text>
+    <text x="1044" y="274" text-anchor="end" fill="#64748B" font-size="10.5" font-weight="600" letter-spacing="2.4">SINCE 2023</text>
+  </g>
+</svg>

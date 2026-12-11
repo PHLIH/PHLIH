@@ -1,0 +1,232 @@
+// Renders the "upstream contributions" card (dark + light) and the README block
+// from live GitHub data. Only public, merged pull requests count.
+//
+//   GITHUB_TOKEN=... node scripts/build-upstream.mjs [--user PHLIH]
+//
+// Writes assets/upstream-{dark,light}.svg and replaces the region between the
+// upstream markers in README.md.
+import { readFileSync, writeFileSync } from "node:fs";
+
+const USER = process.argv.includes("--user")
+  ? process.argv[process.argv.indexOf("--user") + 1]
+  : process.env.PROFILE_USER || "PHLIH";
+
+const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+if (!TOKEN) {
+  console.error("GITHUB_TOKEN is not set");
+  process.exit(1);
+}
+
+const API = "https://api.github.com";
+const HEADERS = {
+  accept: "application/vnd.github+json",
+  authorization: `Bearer ${TOKEN}`,
+  "x-github-api-version": "2022-11-28",
+  "user-agent": `${USER}-profile-builder`,
+};
+
+async function api(path) {
+  const res = await fetch(path.startsWith("http") ? path : `${API}${path}`, { headers: HEADERS });
+  if (!res.ok) {
+    throw new Error(`${res.status} ${res.statusText} — ${path}`);
+  }
+  return res;
+}
+
+async function allPullRequests() {
+  const prs = [];
+  let url = `${API}/search/issues?q=${encodeURIComponent(
+    `author:${USER} type:pr is:public`,
+  )}&per_page=100&sort=created&order=desc`;
+
+  for (let page = 0; page < 10 && url; page += 1) {
+    const res = await api(url);
+    const body = await res.json();
+    const items = body.items || [];
+    prs.push(...items);
+    if (items.length < 100) break;
+    const next = res.headers.get("link") || "";
+    const match = next.match(/<([^>]+)>;\s*rel="next"/);
+    url = match ? match[1] : null;
+  }
+  return prs;
+}
+
+// ---------------------------------------------------------------- data shaping
+
+const prs = await allPullRequests();
+
+const merged = prs.filter((pr) => pr.pull_request?.merged_at);
+const open = prs.filter((pr) => pr.state === "open");
+
+const byRepo = new Map();
+for (const pr of merged) {
+  // repository_url is https://api.github.com/repos/<owner>/<name>
+  const [, , owner, name] = new URL(pr.repository_url).pathname.split("/");
+  const full = `${owner}/${name}`;
+  if (!byRepo.has(full)) byRepo.set(full, { owner, name, full, prs: [] });
+  byRepo.get(full).prs.push({
+    number: pr.number,
+    title: pr.title,
+    url: pr.html_url,
+    mergedAt: pr.pull_request.merged_at,
+  });
+}
+
+const projects = [...byRepo.values()]
+  .map((p) => ({
+    ...p,
+    count: p.prs.length,
+    latest: p.prs.sort((a, b) => (a.mergedAt < b.mergedAt ? 1 : -1))[0],
+  }))
+  .sort((a, b) => b.count - a.count || a.full.localeCompare(b.full));
+
+const stars = new Map();
+await Promise.all(
+  projects.map(async (p) => {
+    try {
+      const res = await api(`/repos/${p.full}`);
+      const { stargazers_count: s } = await res.json();
+      stars.set(p.full, s);
+    } catch {
+      stars.set(p.full, 0);
+    }
+  }),
+);
+
+// ------------------------------------------------------------------- rendering
+
+const THEMES = {
+  dark: {
+    bg: "#020617",
+    border: "#1E293B",
+    fg: "#F8FAFC",
+    muted: "#94A3B8",
+    faint: "#64748B",
+    hairline: "#1E293B",
+    accent: "#A16207",
+  },
+  light: {
+    bg: "#F8FAFC",
+    border: "#E2E8F0",
+    fg: "#0F172A",
+    muted: "#475569",
+    faint: "#64748B",
+    hairline: "#E2E8F0",
+    accent: "#A16207",
+  },
+};
+
+const FONT =
+  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif";
+
+const W = 880;
+const PAD = 32;
+const COL_W = (W - PAD * 2 - 32) / 2;
+const ROW_STEP = 44;
+
+const CARD_TOP = 8;
+const MAX_CARD_PROJECTS = 8;
+const shown = projects.slice(0, MAX_CARD_PROJECTS);
+const split = Math.ceil(shown.length / 2) || 0;
+
+const cardHeight = CARD_TOP + 64 + split * ROW_STEP + 56;
+
+const esc = (s) =>
+  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+function fit(text, maxChars) {
+  return text.length <= maxChars ? text : `${text.slice(0, maxChars - 1).trimEnd()}…`;
+}
+
+function cardRows(t) {
+  const out = [];
+  shown.forEach((p, i) => {
+    const col = i < split ? 0 : 1;
+    const row = i < split ? i : i - split;
+    const x = PAD + col * (COL_W + 32);
+    const right = x + COL_W;
+    const y = CARD_TOP + 64 + row * ROW_STEP + 22;
+
+    out.push(
+      `    <text x="${x}" y="${y}" font-size="15" font-weight="600">` +
+        `<tspan fill="${t.faint}" font-size="11" font-weight="500">${esc(p.owner)}/</tspan>` +
+        `<tspan fill="${t.fg}">${esc(p.name)}</tspan></text>`,
+    );
+    out.push(
+      `    <text x="${right}" y="${y}" text-anchor="end" font-size="14" font-weight="600" fill="${t.fg}">${p.count}` +
+        `<tspan fill="${t.faint}" font-size="11" font-weight="500" letter-spacing="0.6"> merged</tspan></text>`,
+    );
+  });
+  return out.join("\n");
+}
+
+function card(t) {
+  const footerY = cardHeight - 22;
+  const more = projects.length > shown.length ? ` · 另有 ${projects.length - shown.length} 个项目` : "";
+  const review = open.length ? `此外还有 ${open.length} 条 open PR 在等 review${more}` : `暂无进行中的 PR${more}`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${cardHeight}" viewBox="0 0 ${W} ${cardHeight}" role="img" aria-label="已合并的上游贡献：${merged.length} 条 PR，覆盖 ${projects.length} 个项目">
+  <title>Upstream contributions — ${merged.length} merged pull requests across ${projects.length} projects</title>
+  <rect x="0.5" y="0.5" width="${W - 1}" height="${cardHeight - 1}" rx="10" fill="${t.bg}" stroke="${t.border}"/>
+  <g font-family="${FONT}">
+    <text x="${PAD}" y="${CARD_TOP + 22}" fill="${t.faint}" font-size="11" font-weight="600" letter-spacing="1.9">UPSTREAM CONTRIBUTIONS</text>
+    <text x="${W - PAD}" y="${CARD_TOP + 22}" text-anchor="end" fill="${t.fg}" font-size="13" font-weight="600">${merged.length} merged · ${projects.length} projects</text>
+    <line x1="${PAD}" y1="${CARD_TOP + 40}" x2="${W - PAD}" y2="${CARD_TOP + 40}" stroke="${t.hairline}"/>
+${cardRows(t)}
+    <line x1="${PAD}" y1="${cardHeight - 46}" x2="${W - PAD}" y2="${cardHeight - 46}" stroke="${t.hairline}"/>
+    <text x="${PAD}" y="${footerY}" fill="${t.faint}" font-size="11">${esc(review)}</text>
+    <text x="${W - PAD}" y="${footerY}" text-anchor="end" fill="${t.faint}" font-size="11">每周自动刷新</text>
+  </g>
+</svg>
+`;
+}
+
+function markdown() {
+  const rows = projects
+    .map((p) => {
+      const pr = p.latest;
+      const title = fit(pr.title.replace(/\|/g, "\\|"), 68);
+      const date = pr.mergedAt.slice(0, 10);
+      return `| [${p.owner}/${p.name}](https://github.com/${p.full}) | ${p.count} | ★${stars.get(p.full) ?? 0} | [#${pr.number}](https://github.com/${p.full}/pull/${pr.number}) ${title} | ${date} |`;
+    })
+    .join("\n");
+
+  return `<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/upstream-dark.svg">
+  <img src="assets/upstream-light.svg" alt="已合并的上游贡献：${merged.length} 条 PR，覆盖 ${projects.length} 个项目" width="100%">
+</picture>
+
+<br>
+
+<details>
+<summary><b>${merged.length} 条已合并 PR 明细</b>（${projects.length} 个项目 · 另有 ${open.length} 条 open PR）</summary>
+
+<br>
+
+| 项目 | 已合并 | Stars | 最新一条 | 合并日期 |
+| --- | --- | --- | --- | --- |
+${rows}
+
+</details>`;
+}
+
+const START = "<!-- upstream:start -->";
+const END = "<!-- upstream:end -->";
+
+for (const [name, t] of Object.entries(THEMES)) {
+  writeFileSync(new URL(`../assets/upstream-${name}.svg`, import.meta.url), card(t));
+}
+
+const readmeUrl = new URL("../README.md", import.meta.url);
+let readme = readFileSync(readmeUrl, "utf8");
+if (!readme.includes(START) || !readme.includes(END)) {
+  console.error("README.md is missing the upstream markers");
+  process.exit(1);
+}
+readme = `${readme.split(START)[0]}${START}\n${markdown()}\n${END}${readme.split(END)[1]}`;
+writeFileSync(readmeUrl, readme);
+
+console.log(
+  `${merged.length} merged / ${open.length} open across ${projects.length} projects → assets/upstream-*.svg + README.md`,
+);
