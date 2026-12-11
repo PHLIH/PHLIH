@@ -1,3 +1,6 @@
+// NOTE: README.md references the SVGs through GitHub's image proxy, which
+// caches aggressively. After changing a banner, bump the `?v=N` query on the
+// <source>/<img> tags in README.md so viewers get the new file.
 // Generates the two theme variants of the profile banner.
 // Canvas is 1100x300 so GitHub's ~860px desktop column renders it close to 1:1
 // (a 1440px-wide banner scales to ~60% and the type gets very small on phones).
