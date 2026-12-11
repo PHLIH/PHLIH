@@ -22,7 +22,7 @@
 | --- | --- | --- | --- | --- |
 | [MervinPraison/PraisonAI](https://github.com/MervinPraison/PraisonAI) | 4 | ★9916 | [#7074](https://github.com/MervinPraison/PraisonAI/pull/7074) fix(bots): add a per-conversation chain budget to the bot loop guard | 2026-12-07 |
 | [TanStack/ai](https://github.com/TanStack/ai) | 2 | ★3424 | [#2342](https://github.com/TanStack/ai/pull/2342) feat(openai-base): keep strict mode for string-keyed records | 2026-12-09 |
-| [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | 1 | ★86363 | [#9020](https://github.com/bytedance/deer-flow/pull/9020) fix(sandbox): keep the lead's shared skill view across a resume and… | 2026-12-11 |
+| [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | 1 | ★86362 | [#9020](https://github.com/bytedance/deer-flow/pull/9020) fix(sandbox): keep the lead's shared skill view across a resume and… | 2026-12-11 |
 | [deepset-ai/haystack](https://github.com/deepset-ai/haystack) | 1 | ★27204 | [#14121](https://github.com/deepset-ai/haystack/pull/14121) fix: keep a list input that is both connected and given in data whe… | 2026-12-11 |
 | [mozilla-ai/any-llm](https://github.com/mozilla-ai/any-llm) | 1 | ★2280 | [#1734](https://github.com/mozilla-ai/any-llm/pull/1734) fix(ollama): reuse one id for every chunk of a stream | 2026-12-08 |
 | [ovis-sh/ovis](https://github.com/ovis-sh/ovis) | 1 | ★2387 | [#5276](https://github.com/ovis-sh/ovis/pull/5276) fix(server): keep a moved pane's browser grant when the roster arri… | 2026-12-05 |
