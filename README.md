@@ -9,8 +9,8 @@
 在 AI agent 框架的上游修边界问题：流式、会话恢复、限流。上面这棵树是 [git-bonsai](https://github.com/egorthinks/git-bonsai) 用我的提交记录长出来的 —— 同一个账号永远长出同一棵，多提交一天它就多长一截。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,vue,go,py,nodejs,postgres,docker&theme=dark">
-  <img src="https://skillicons.dev/icons?i=ts,vue,go,py,nodejs,postgres,docker&theme=light" alt="TypeScript, Vue, Go, Python, Node.js, PostgreSQL, Docker" width="320">
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts%2Cvue%2Cgo%2Cpy%2Cnodejs%2Cpostgres%2Cdocker&theme=dark">
+  <img src="https://skillicons.dev/icons?i=ts%2Cvue%2Cgo%2Cpy%2Cnodejs%2Cpostgres%2Cdocker&theme=light" alt="TypeScript, Vue, Go, Python, Node.js, PostgreSQL, Docker" width="320">
 </picture>
 
 <br>
