@@ -56,7 +56,7 @@ function banner(t) {
     <text x="${PAD}" y="130" fill="${t.fg}" font-size="46" font-weight="700" letter-spacing="-1">Agent infrastructure,</text>
     <text x="${PAD}" y="182" fill="${t.fg}" font-size="46" font-weight="700" letter-spacing="-1">end to end.</text>
 
-    <text x="${PAD}" y="226" fill="${t.muted}" font-size="15">上游贡献 AI agent 框架：运行时、LLM 网关、协议适配层。</text>
+    <text x="${PAD}" y="226" fill="${t.muted}" font-size="15">在开源框架里修流式、会话恢复与限流这几类边界问题。</text>
 
 ${index}
 

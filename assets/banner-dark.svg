@@ -9,7 +9,7 @@
     <text x="56" y="130" fill="#F8FAFC" font-size="46" font-weight="700" letter-spacing="-1">Agent infrastructure,</text>
     <text x="56" y="182" fill="#F8FAFC" font-size="46" font-weight="700" letter-spacing="-1">end to end.</text>
 
-    <text x="56" y="226" fill="#94A3B8" font-size="15">上游贡献 AI agent 框架：运行时、LLM 网关、协议适配层。</text>
+    <text x="56" y="226" fill="#94A3B8" font-size="15">在开源框架里修流式、会话恢复与限流这几类边界问题。</text>
 
     <text x="1044" y="104" text-anchor="end" fill="#94A3B8" font-size="12" font-weight="600" letter-spacing="2.2">AGENT RUNTIME</text>
     <text x="1044" y="136" text-anchor="end" fill="#64748B" font-size="12" font-weight="600" letter-spacing="2.2">LLM GATEWAY</text>
