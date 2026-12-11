@@ -87,7 +87,8 @@ await Promise.all(
     try {
       const res = await api(`/repos/${p.full}`);
       const { stargazers_count: s } = await res.json();
-      stars.set(p.full, s);
+      // Rounded so a star count ticking over doesn't create a commit every week.
+      stars.set(p.full, s < 1000 ? String(s) : `${Math.round(s / 1000)}k`);
     } catch {
       stars.set(p.full, 0);
     }
