@@ -1,14 +1,19 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=3">
-  <img src="assets/banner-light.svg?v=3" alt="PHLIH — Agent infrastructure, end to end" width="100%">
-</picture>
+<p align="center">
+  <img src="output/bonsai-view.svg" width="320" alt="由我的提交记录长出来的像素盆栽">
+</p>
 
-> 在 AI agent 框架的上游修边界问题：流式、会话恢复、限流。
+## PHLIH
+
+**Agent infrastructure, end to end.**
+
+在 AI agent 框架的上游修边界问题：流式、会话恢复、限流。上面这棵树是 [git-bonsai](https://github.com/egorthinks/git-bonsai) 用我的提交记录长出来的 —— 同一个账号永远长出同一棵，多提交一天它就多长一截。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,vue,go,py,nodejs,postgres,docker&theme=dark">
-  <img src="https://skillicons.dev/icons?i=ts,vue,go,py,nodejs,postgres,docker&theme=light" alt="TypeScript, Vue, Go, Python, Node.js, PostgreSQL, Docker" width="360">
+  <img src="https://skillicons.dev/icons?i=ts,vue,go,py,nodejs,postgres,docker&theme=light" alt="TypeScript, Vue, Go, Python, Node.js, PostgreSQL, Docker" width="320">
 </picture>
+
+<br>
 
 <!-- upstream:start -->
 <picture>
@@ -45,4 +50,4 @@
 - **预算与限流** — 单条请求单独计数、每个会话一条链式预算
 - **工具契约** — schema 先校验再执行、strict mode 对动态 key 失效、config 解析接受对象
 
-<sub>上游数据由 <a href="https://github.com/PHLIH/PHLIH/actions">GitHub Actions</a> 每周从 GitHub API 重新拉取，只统计公开仓库中已合并的 PR。</sub>
+<sub>树每天重长一次，上游数据每周刷新。</sub>

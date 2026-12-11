@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "0 3 * * *" # re-grow daily
   workflow_dispatch:
+  push:
+    paths:
+      - "scripts/crop-bonsai.mjs"
+      - ".github/workflows/bonsai.yml"
 
 permissions:
   contents: write
@@ -17,8 +21,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: egorthinks/git-bonsai@v1
         with:
           output-dir: output
-          commit: true
-          commit-message: "chore: tend the bonsai"
+          commit: false
+
+      # git-bonsai emits a 768x768 square; re-frame it so the tree fills the box.
+      - name: Re-frame the tree
+        run: node scripts/crop-bonsai.mjs
+
+      - name: Commit when something changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "chore: tend the bonsai"
+            git push
+          fi
