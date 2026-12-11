@@ -189,7 +189,7 @@ function markdown() {
       const pr = p.latest;
       const title = fit(pr.title.replace(/\|/g, "\\|"), 68);
       const date = pr.mergedAt.slice(0, 10);
-      return `| [${p.owner}/${p.name}](https://github.com/${p.full}) | ${p.count} | ${stars.get(p.full) ?? 0} | [#${pr.number}](https://github.com/${p.full}/pull/${pr.number}) ${title} | ${date} |`;
+      return `| [${p.owner}/${p.name}](https://github.com/${p.full}) | ${p.count} | ${stars.get(p.full) ?? 0} | [#${pr.number}](https://github.com/${p.full}/pull/${pr.number}) · ${date} · ${title} |`;
     })
     .join("\n");
 
@@ -205,8 +205,8 @@ function markdown() {
 
 <br>
 
-| 项目 | PR | ★ | 最新一条 | 合并于 |
-| --- | --- | --- | --- | --- |
+| 项目 | PR | ★ | 最新一条（合并于） |
+| --- | --- | --- | --- |
 ${rows}
 
 </details>`;
