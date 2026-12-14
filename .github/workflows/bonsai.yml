@@ -13,8 +13,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: bonsai
-  cancel-in-progress: true
+  group: profile-repo
+  cancel-in-progress: false
 
 jobs:
   grow:
@@ -38,7 +38,14 @@ jobs:
           git add output/
           if git diff --cached --quiet; then
             echo "nothing to commit"
-          else
-            git commit -m "chore: tend the bonsai"
-            git push
+            exit 0
           fi
+          git commit -m "chore: tend the bonsai"
+          # The other workflow may push while this one runs; rebase and retry.
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "push kept being rejected"; exit 1
