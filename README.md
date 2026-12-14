@@ -18,25 +18,27 @@
 <!-- upstream:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/upstream-dark.svg?v=2">
-  <img src="assets/upstream-light.svg?v=2" alt="已合并的上游贡献：11 条 PR，覆盖 7 个项目" width="100%">
+  <img src="assets/upstream-light.svg?v=2" alt="已合并的上游贡献：14 条 PR，覆盖 9 个项目" width="100%">
 </picture>
 
 <br>
 
 <details>
-<summary><b>11 条已合并 PR 明细</b>（7 个项目 · 另有 20 条 open PR）</summary>
+<summary><b>14 条已合并 PR 明细</b>（9 个项目 · 另有 33 条 open PR）</summary>
 
 <br>
 
 | 项目 | PR | ★ | 最新一条（合并于） |
 | --- | --- | --- | --- |
 | [MervinPraison/PraisonAI](https://github.com/MervinPraison/PraisonAI) | 4 | 10k | [#7074](https://github.com/MervinPraison/PraisonAI/pull/7074) · 2026-12-07 · fix(bots): add a per-conversation chain budget to the bot loop guard |
+| [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | 2 | 86k | [#9215](https://github.com/bytedance/deer-flow/pull/9215) · 2026-12-13 · fix(data-analysis): do not read Hive partitions from an explicit CS… |
 | [TanStack/ai](https://github.com/TanStack/ai) | 2 | 3k | [#2342](https://github.com/TanStack/ai/pull/2342) · 2026-12-09 · feat(openai-base): keep strict mode for string-keyed records |
-| [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | 1 | 86k | [#9020](https://github.com/bytedance/deer-flow/pull/9020) · 2026-12-11 · fix(sandbox): keep the lead's shared skill view across a resume and… |
+| [agegr/pi-web](https://github.com/agegr/pi-web) | 1 | 9k | [#2059](https://github.com/agegr/pi-web/pull/2059) · 2026-12-11 · fix(markdown): render bracket display math inside blockquotes |
 | [deepset-ai/haystack](https://github.com/deepset-ai/haystack) | 1 | 27k | [#14121](https://github.com/deepset-ai/haystack/pull/14121) · 2026-12-11 · fix: keep a list input that is both connected and given in data whe… |
 | [mozilla-ai/any-llm](https://github.com/mozilla-ai/any-llm) | 1 | 2k | [#1734](https://github.com/mozilla-ai/any-llm/pull/1734) · 2026-12-08 · fix(ollama): reuse one id for every chunk of a stream |
 | [ovis-sh/ovis](https://github.com/ovis-sh/ovis) | 1 | 2k | [#5276](https://github.com/ovis-sh/ovis/pull/5276) · 2026-12-05 · fix(server): keep a moved pane's browser grant when the roster arri… |
 | [strands-agents/harness-sdk](https://github.com/strands-agents/harness-sdk) | 1 | 9k | [#6723](https://github.com/strands-agents/harness-sdk/pull/6723) · 2026-12-07 · fix(harness): accept a read config object in builtinTools |
+| [ThinkInAIXYZ/deepchat](https://github.com/ThinkInAIXYZ/deepchat) | 1 | 6k | [#2675](https://github.com/ThinkInAIXYZ/deepchat/pull/2675) · 2026-12-13 · fix(provider): omit temperature for the Kimi K3.1 family |
 
 </details>
 <!-- upstream:end -->
