@@ -18,24 +18,26 @@
 <!-- upstream:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/upstream-dark.svg?v=2">
-  <img src="assets/upstream-light.svg?v=2" alt="已合并的上游贡献：14 条 PR，覆盖 9 个项目" width="100%">
+  <img src="assets/upstream-light.svg?v=2" alt="已合并的上游贡献：22 条 PR，覆盖 11 个项目" width="100%">
 </picture>
 
 <br>
 
 <details>
-<summary><b>14 条已合并 PR 明细</b>（9 个项目 · 另有 33 条 open PR）</summary>
+<summary><b>22 条已合并 PR 明细</b>（11 个项目 · 另有 27 条 open PR）</summary>
 
 <br>
 
 | 项目 | PR | ★ | 最新一条（合并于） |
 | --- | --- | --- | --- |
 | [MervinPraison/PraisonAI](https://github.com/MervinPraison/PraisonAI) | 4 | 10k | [#7074](https://github.com/MervinPraison/PraisonAI/pull/7074) · 2026-12-07 · fix(bots): add a per-conversation chain budget to the bot loop guard |
+| [mozilla-ai/any-llm](https://github.com/mozilla-ai/any-llm) | 4 | 2k | [#1764](https://github.com/mozilla-ai/any-llm/pull/1764) · 2026-12-14 · feat(gemini): return the web sources behind a grounded answer |
+| [TanStack/ai](https://github.com/TanStack/ai) | 4 | 3k | [#2468](https://github.com/TanStack/ai/pull/2468) · 2026-12-14 · fix(ai-client): ignore a superseded stream's chunks after reload |
+| [agegr/pi-web](https://github.com/agegr/pi-web) | 2 | 9k | [#2080](https://github.com/agegr/pi-web/pull/2080) · 2026-12-14 · fix(sessions): do not send through a wrapper the CLI has moved past |
 | [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | 2 | 86k | [#9215](https://github.com/bytedance/deer-flow/pull/9215) · 2026-12-13 · fix(data-analysis): do not read Hive partitions from an explicit CS… |
-| [TanStack/ai](https://github.com/TanStack/ai) | 2 | 3k | [#2342](https://github.com/TanStack/ai/pull/2342) · 2026-12-09 · feat(openai-base): keep strict mode for string-keyed records |
-| [agegr/pi-web](https://github.com/agegr/pi-web) | 1 | 9k | [#2059](https://github.com/agegr/pi-web/pull/2059) · 2026-12-11 · fix(markdown): render bracket display math inside blockquotes |
+| [CherryHQ/cherry-studio](https://github.com/CherryHQ/cherry-studio) | 1 | 54k | [#26668](https://github.com/CherryHQ/cherry-studio/pull/26668) · 2026-12-14 · fix(agent): tell the user why /compact was refused |
 | [deepset-ai/haystack](https://github.com/deepset-ai/haystack) | 1 | 27k | [#14121](https://github.com/deepset-ai/haystack/pull/14121) · 2026-12-11 · fix: keep a list input that is both connected and given in data whe… |
-| [mozilla-ai/any-llm](https://github.com/mozilla-ai/any-llm) | 1 | 2k | [#1734](https://github.com/mozilla-ai/any-llm/pull/1734) · 2026-12-08 · fix(ollama): reuse one id for every chunk of a stream |
+| [kortix-ai/CompanyOS](https://github.com/kortix-ai/CompanyOS) | 1 | 21k | [#14049](https://github.com/kortix-ai/CompanyOS/pull/14049) · 2026-12-14 · fix(starter): default the website-building image model to gpt-image… |
 | [ovis-sh/ovis](https://github.com/ovis-sh/ovis) | 1 | 2k | [#5276](https://github.com/ovis-sh/ovis/pull/5276) · 2026-12-05 · fix(server): keep a moved pane's browser grant when the roster arri… |
 | [strands-agents/harness-sdk](https://github.com/strands-agents/harness-sdk) | 1 | 9k | [#6723](https://github.com/strands-agents/harness-sdk/pull/6723) · 2026-12-07 · fix(harness): accept a read config object in builtinTools |
 | [ThinkInAIXYZ/deepchat](https://github.com/ThinkInAIXYZ/deepchat) | 1 | 6k | [#2675](https://github.com/ThinkInAIXYZ/deepchat/pull/2675) · 2026-12-13 · fix(provider): omit temperature for the Kimi K3.1 family |

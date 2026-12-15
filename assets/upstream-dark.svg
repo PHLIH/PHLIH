@@ -1,36 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="206" viewBox="0 0 1100 206" role="img" aria-label="已合并的上游贡献：14 条 PR，覆盖 9 个项目">
-  <title>Upstream contributions — 14 merged pull requests across 9 projects</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="206" viewBox="0 0 1100 206" role="img" aria-label="已合并的上游贡献：22 条 PR，覆盖 11 个项目">
+  <title>Upstream contributions — 22 merged pull requests across 11 projects</title>
   <rect x="0.5" y="0.5" width="1099" height="205" rx="8" fill="#020617" stroke="#1E293B"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
     <text x="40" y="44" fill="#64748B" font-size="11" font-weight="600" letter-spacing="1.9">UPSTREAM CONTRIBUTIONS</text>
-    <text x="1060" y="44" text-anchor="end" fill="#F8FAFC" font-size="13" font-weight="600">14 merged · 9 projects</text>
+    <text x="1060" y="44" text-anchor="end" fill="#F8FAFC" font-size="13" font-weight="600">22 merged · 11 projects</text>
     <line x1="40" y1="62" x2="1060" y2="62" stroke="#1E293B"/>
     <rect x="40" y="106" width="96" height="2" fill="#A16207" opacity="0.75"/>
     <text x="40" y="96" font-size="15" font-weight="600"><tspan fill="#64748B" font-size="11" font-weight="500">MervinPraison/</tspan><tspan fill="#F8FAFC">PraisonAI</tspan></text>
     <text x="269.5" y="96" text-anchor="end" font-size="14" font-weight="700" fill="#E0B252">4</text>
-    <rect x="303.5" y="106" width="48" height="2" fill="#A16207" opacity="0.75"/>
-    <text x="303.5" y="96" font-size="15" font-weight="600"><tspan fill="#64748B" font-size="11" font-weight="500">bytedance/</tspan><tspan fill="#F8FAFC">deer-flow</tspan></text>
-    <text x="533" y="96" text-anchor="end" font-size="14" font-weight="700" fill="#94A3B8">2</text>
-    <rect x="567" y="106" width="48" height="2" fill="#A16207" opacity="0.75"/>
+    <rect x="303.5" y="106" width="96" height="2" fill="#A16207" opacity="0.75"/>
+    <text x="303.5" y="96" font-size="15" font-weight="600"><tspan fill="#64748B" font-size="11" font-weight="500">mozilla-ai/</tspan><tspan fill="#F8FAFC">any-llm</tspan></text>
+    <text x="533" y="96" text-anchor="end" font-size="14" font-weight="700" fill="#E0B252">4</text>
+    <rect x="567" y="106" width="96" height="2" fill="#A16207" opacity="0.75"/>
     <text x="567" y="96" font-size="15" font-weight="600"><tspan fill="#64748B" font-size="11" font-weight="500">TanStack/</tspan><tspan fill="#F8FAFC">ai</tspan></text>
-    <text x="796.5" y="96" text-anchor="end" font-size="14" font-weight="700" fill="#94A3B8">2</text>
-    <rect x="830.5" y="106" width="24" height="2" fill="#A16207" opacity="0.75"/>
+    <text x="796.5" y="96" text-anchor="end" font-size="14" font-weight="700" fill="#E0B252">4</text>
+    <rect x="830.5" y="106" width="48" height="2" fill="#A16207" opacity="0.75"/>
     <text x="830.5" y="96" font-size="15" font-weight="600"><tspan fill="#64748B" font-size="11" font-weight="500">agegr/</tspan><tspan fill="#F8FAFC">pi-web</tspan></text>
-    <text x="1060" y="96" text-anchor="end" font-size="14" font-weight="700" fill="#94A3B8">1</text>
-    <rect x="40" y="152" width="24" height="2" fill="#A16207" opacity="0.75"/>
-    <text x="40" y="142" font-size="15" font-weight="600"><tspan fill="#64748B" font-size="11" font-weight="500">deepset-ai/</tspan><tspan fill="#F8FAFC">haystack</tspan></text>
-    <text x="269.5" y="142" text-anchor="end" font-size="14" font-weight="700" fill="#94A3B8">1</text>
+    <text x="1060" y="96" text-anchor="end" font-size="14" font-weight="700" fill="#94A3B8">2</text>
+    <rect x="40" y="152" width="48" height="2" fill="#A16207" opacity="0.75"/>
+    <text x="40" y="142" font-size="15" font-weight="600"><tspan fill="#64748B" font-size="11" font-weight="500">bytedance/</tspan><tspan fill="#F8FAFC">deer-flow</tspan></text>
+    <text x="269.5" y="142" text-anchor="end" font-size="14" font-weight="700" fill="#94A3B8">2</text>
     <rect x="303.5" y="152" width="24" height="2" fill="#A16207" opacity="0.75"/>
-    <text x="303.5" y="142" font-size="15" font-weight="600"><tspan fill="#64748B" font-size="11" font-weight="500">mozilla-ai/</tspan><tspan fill="#F8FAFC">any-llm</tspan></text>
+    <text x="303.5" y="142" font-size="15" font-weight="600"><tspan fill="#64748B" font-size="11" font-weight="500">CherryHQ/</tspan><tspan fill="#F8FAFC">cherry-studio</tspan></text>
     <text x="533" y="142" text-anchor="end" font-size="14" font-weight="700" fill="#94A3B8">1</text>
     <rect x="567" y="152" width="24" height="2" fill="#A16207" opacity="0.75"/>
-    <text x="567" y="142" font-size="15" font-weight="600"><tspan fill="#64748B" font-size="11" font-weight="500">ovis-sh/</tspan><tspan fill="#F8FAFC">ovis</tspan></text>
+    <text x="567" y="142" font-size="15" font-weight="600"><tspan fill="#64748B" font-size="11" font-weight="500">deepset-ai/</tspan><tspan fill="#F8FAFC">haystack</tspan></text>
     <text x="796.5" y="142" text-anchor="end" font-size="14" font-weight="700" fill="#94A3B8">1</text>
     <rect x="830.5" y="152" width="24" height="2" fill="#A16207" opacity="0.75"/>
-    <text x="830.5" y="142" font-size="15" font-weight="600"><tspan fill="#64748B" font-size="11" font-weight="500">strands-agents/</tspan><tspan fill="#F8FAFC">harness-sdk</tspan></text>
+    <text x="830.5" y="142" font-size="15" font-weight="600"><tspan fill="#64748B" font-size="11" font-weight="500">kortix-ai/</tspan><tspan fill="#F8FAFC">CompanyOS</tspan></text>
     <text x="1060" y="142" text-anchor="end" font-size="14" font-weight="700" fill="#94A3B8">1</text>
     <line x1="40" y1="164" x2="1060" y2="164" stroke="#1E293B"/>
-    <text x="40" y="186" fill="#64748B" font-size="11">33 条 open PR 在等 review · 另有 1 个项目</text>
+    <text x="40" y="186" fill="#64748B" font-size="11">27 条 open PR 在等 review · 另有 3 个项目</text>
     <text x="1060" y="186" text-anchor="end" fill="#64748B" font-size="11">每周自动刷新</text>
   </g>
 </svg>
