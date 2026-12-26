@@ -107,6 +107,8 @@ const THEMES = {
     hairline: "#1E293B",
     accent: "#A16207",
     accentHi: "#E0B252",
+    bar: "#E0B252",
+    track: "#1E293B",
   },
   light: {
     bg: "#F8FAFC",
@@ -117,28 +119,30 @@ const THEMES = {
     hairline: "#E2E8F0",
     accent: "#A16207",
     accentHi: "#B45309",
+    bar: "#A16207",
+    track: "#E2E8F0",
   },
 };
 
 const FONT =
   "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif";
 
-// Rendered as a wide strip rather than a tall card: the banner above is the
-// page's only hero, so the second image stays short.
-const W = 1100;
-const PAD = 40;
-const COLS = 4;
-const COL_GAP = 34;
+// Rendered at the width of GitHub's README column (≈846px) so the text is
+// shown 1:1 instead of being shrunk by the browser.
+const W = 840;
+const PAD = 28;
+const COLS = 2;
+const COL_GAP = 36;
 const COL_W = (W - PAD * 2 - COL_GAP * (COLS - 1)) / COLS;
-const ROW_STEP = 46;
-const GRID_TOP = 96;
+const ROW_STEP = 44;
+const GRID_TOP = 88;
 
 const MAX_CARD_PROJECTS = 8;
 const shown = projects.slice(0, MAX_CARD_PROJECTS);
 const rows = Math.max(1, Math.ceil(shown.length / COLS));
 const maxCount = Math.max(1, ...shown.map((p) => p.count));
-
-const cardHeight = GRID_TOP + (rows - 1) * ROW_STEP + 64;
+const FOOT_LINE = GRID_TOP + (rows - 1) * ROW_STEP + 9 + 3 + 20;
+const cardHeight = FOOT_LINE + 32;
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -155,27 +159,31 @@ function cardRows(t) {
     const x = PAD + col * (COL_W + COL_GAP);
     const right = x + COL_W;
     const y = GRID_TOP + row * ROW_STEP;
+    const top = p.count === maxCount;
 
-    // Proportional bar: 4 merged PRs fills the cell, 1 is a short tick.
-    const barW = Math.max(10, Math.round((COL_W * 0.42 * p.count) / maxCount));
+    // Proportional bar: the project with the most merged PRs fills the cell.
+    const barW = Math.max(8, Math.round((COL_W * p.count) / maxCount));
 
-    out.push(
-      `    <rect x="${x}" y="${y + 10}" width="${barW}" height="2" fill="${t.accent}" opacity="0.75"/>`,
-    );
     out.push(
       `    <text x="${x}" y="${y}" font-size="15" font-weight="600">` +
-        `<tspan fill="${t.faint}" font-size="11" font-weight="500">${esc(p.owner)}/</tspan>` +
+        `<tspan fill="${t.faint}" font-size="12" font-weight="500">${esc(p.owner)}/</tspan>` +
         `<tspan fill="${t.fg}">${esc(p.name)}</tspan></text>`,
     );
     out.push(
-      `    <text x="${right}" y="${y}" text-anchor="end" font-size="14" font-weight="700" fill="${p.count === maxCount ? t.accentHi : t.muted}">${p.count}</text>`,
+      `    <text x="${right}" y="${y}" text-anchor="end" font-size="15" font-weight="700" fill="${top ? t.accentHi : t.muted}">${p.count}</text>`,
+    );
+    out.push(
+      `    <rect x="${x}" y="${y + 9}" width="${COL_W}" height="3" rx="1.5" fill="${t.track}"/>`,
+    );
+    out.push(
+      `    <rect x="${x}" y="${y + 9}" width="${barW}" height="3" rx="1.5" fill="${t.bar}"${top ? "" : ' opacity="0.7"'}/>`,
     );
   });
   return out.join("\n");
 }
 
 function card(t) {
-  const footY = cardHeight - 20;
+  const footY = cardHeight - 13;
   const more = projects.length > shown.length ? ` · 另有 ${projects.length - shown.length} 个项目` : "";
   const review = open.length
     ? `${open.length} 条 open PR 在等 review${more}`
@@ -185,13 +193,13 @@ function card(t) {
   <title>Upstream contributions — ${merged.length} merged pull requests across ${projects.length} projects</title>
   <rect x="0.5" y="0.5" width="${W - 1}" height="${cardHeight - 1}" rx="8" fill="${t.bg}" stroke="${t.border}"/>
   <g font-family="${FONT}">
-    <text x="${PAD}" y="44" fill="${t.faint}" font-size="11" font-weight="600" letter-spacing="1.9">UPSTREAM CONTRIBUTIONS</text>
-    <text x="${W - PAD}" y="44" text-anchor="end" fill="${t.fg}" font-size="13" font-weight="600">${merged.length} merged · ${projects.length} projects</text>
-    <line x1="${PAD}" y1="62" x2="${W - PAD}" y2="62" stroke="${t.hairline}"/>
+    <text x="${PAD}" y="38" fill="${t.faint}" font-size="11" font-weight="600" letter-spacing="1.8">UPSTREAM CONTRIBUTIONS</text>
+    <text x="${W - PAD}" y="38" text-anchor="end" fill="${t.fg}" font-size="13" font-weight="600"><tspan fill="${t.accentHi}">${merged.length}</tspan> merged · <tspan fill="${t.accentHi}">${projects.length}</tspan> projects</text>
+    <line x1="${PAD}" y1="56" x2="${W - PAD}" y2="56" stroke="${t.hairline}"/>
 ${cardRows(t)}
-    <line x1="${PAD}" y1="${cardHeight - 42}" x2="${W - PAD}" y2="${cardHeight - 42}" stroke="${t.hairline}"/>
-    <text x="${PAD}" y="${footY}" fill="${t.faint}" font-size="11">${esc(review)}</text>
-    <text x="${W - PAD}" y="${footY}" text-anchor="end" fill="${t.faint}" font-size="11">每周自动刷新</text>
+    <line x1="${PAD}" y1="${FOOT_LINE}" x2="${W - PAD}" y2="${FOOT_LINE}" stroke="${t.hairline}"/>
+    <text x="${PAD}" y="${footY}" fill="${t.faint}" font-size="12">${esc(review)}</text>
+    <text x="${W - PAD}" y="${footY}" text-anchor="end" fill="${t.faint}" font-size="12">每周自动刷新</text>
   </g>
 </svg>
 `;
@@ -226,11 +234,42 @@ ${rows}
 </details>`;
 }
 
+function shieldsUrl(label, message, color) {
+  const labelPart = encodeURIComponent(label).replace(/%20/g, "_");
+  return `https://img.shields.io/badge/${labelPart}-${encodeURIComponent(message)}-${color}?style=flat-square&amp;labelColor=0F172A`;
+}
+
+function badges() {
+  const mergedHref = `https://github.com/pulls?q=${encodeURIComponent(
+    `is:pr author:${USER} is:merged`,
+  ).replace(/%20/g, "+")}`;
+  const openHref = `https://github.com/pulls?q=${encodeURIComponent(
+    `is:pr author:${USER} is:open`,
+  ).replace(/%20/g, "+")}`;
+
+  return `<p align="center">
+  <a href="${mergedHref}"><img src="${shieldsUrl("merged PRs", merged.length, "A16207")}" alt="${merged.length} merged pull requests"></a>
+  <a href="${openHref}"><img src="${shieldsUrl("open PRs", open.length, "64748B")}" alt="${open.length} open pull requests"></a>
+  <img src="${shieldsUrl("projects", projects.length, "A16207")}" alt="${projects.length} upstream projects">
+  <a href="https://github.com/${USER}?tab=followers"><img src="https://img.shields.io/github/followers/${USER}?label=followers&amp;style=flat-square&amp;labelColor=0F172A&amp;color=A16207" alt="GitHub followers"></a>
+</p>`;
+}
+
 // Bump when the strip's design changes: GitHub's image proxy caches by URL.
-const ASSET_V = "2";
+const ASSET_V = "3";
 
 const START = "<!-- upstream:start -->";
 const END = "<!-- upstream:end -->";
+const BADGE_START = "<!-- badges:start -->";
+const BADGE_END = "<!-- badges:end -->";
+
+function replaceRegion(text, start, end, body) {
+  if (!text.includes(start) || !text.includes(end)) {
+    console.error(`README.md is missing ${start} / ${end}`);
+    process.exit(1);
+  }
+  return `${text.split(start)[0]}${start}\n${body}\n${end}${text.split(end)[1]}`;
+}
 
 for (const [name, t] of Object.entries(THEMES)) {
   writeFileSync(new URL(`../assets/upstream-${name}.svg`, import.meta.url), card(t));
@@ -238,11 +277,8 @@ for (const [name, t] of Object.entries(THEMES)) {
 
 const readmeUrl = new URL("../README.md", import.meta.url);
 let readme = readFileSync(readmeUrl, "utf8");
-if (!readme.includes(START) || !readme.includes(END)) {
-  console.error("README.md is missing the upstream markers");
-  process.exit(1);
-}
-readme = `${readme.split(START)[0]}${START}\n${markdown()}\n${END}${readme.split(END)[1]}`;
+readme = replaceRegion(readme, BADGE_START, BADGE_END, badges());
+readme = replaceRegion(readme, START, END, markdown());
 writeFileSync(readmeUrl, readme);
 
 console.log(
