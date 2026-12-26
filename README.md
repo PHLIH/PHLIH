@@ -11,8 +11,8 @@
 
 <!-- badges:start -->
 <p align="center">
-  <a href="https://github.com/pulls?q=is%3Apr+author%3APHLIH+is%3Amerged"><img src="https://img.shields.io/badge/merged_PRs-34-A16207?style=flat-square&amp;labelColor=0F172A" alt="34 merged pull requests"></a>
-  <a href="https://github.com/pulls?q=is%3Apr+author%3APHLIH+is%3Aopen"><img src="https://img.shields.io/badge/open_PRs-33-64748B?style=flat-square&amp;labelColor=0F172A" alt="33 open pull requests"></a>
+  <a href="https://github.com/search?q=is%3Apr+author%3APHLIH+is%3Amerged&amp;type=pullrequests"><img src="https://img.shields.io/badge/merged_PRs-34-A16207?style=flat-square&amp;labelColor=0F172A" alt="34 merged pull requests"></a>
+  <a href="https://github.com/search?q=is%3Apr+author%3APHLIH+is%3Aopen&amp;type=pullrequests"><img src="https://img.shields.io/badge/open_PRs-33-64748B?style=flat-square&amp;labelColor=0F172A" alt="33 open pull requests"></a>
   <img src="https://img.shields.io/badge/projects-15-A16207?style=flat-square&amp;labelColor=0F172A" alt="15 upstream projects">
   <a href="https://github.com/PHLIH?tab=followers"><img src="https://img.shields.io/github/followers/PHLIH?label=followers&amp;style=flat-square&amp;labelColor=0F172A&amp;color=A16207" alt="GitHub followers"></a>
 </p>

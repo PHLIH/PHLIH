@@ -240,12 +240,12 @@ function shieldsUrl(label, message, color) {
 }
 
 function badges() {
-  const mergedHref = `https://github.com/pulls?q=${encodeURIComponent(
-    `is:pr author:${USER} is:merged`,
-  ).replace(/%20/g, "+")}`;
-  const openHref = `https://github.com/pulls?q=${encodeURIComponent(
-    `is:pr author:${USER} is:open`,
-  ).replace(/%20/g, "+")}`;
+  const searchHref = (state) =>
+    `https://github.com/search?q=${encodeURIComponent(
+      `is:pr author:${USER} is:${state}`,
+    ).replace(/%20/g, "+")}&amp;type=pullrequests`;
+  const mergedHref = searchHref("merged");
+  const openHref = searchHref("open");
 
   return `<p align="center">
   <a href="${mergedHref}"><img src="${shieldsUrl("merged PRs", merged.length, "A16207")}" alt="${merged.length} merged pull requests"></a>
