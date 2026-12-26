@@ -27,8 +27,8 @@
 
 <!-- upstream:start -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/upstream-dark.svg?v=3">
-  <img src="assets/upstream-light.svg?v=3" alt="已合并的上游贡献：34 条 PR，覆盖 15 个项目" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/upstream-dark.svg?v=4">
+  <img src="assets/upstream-light.svg?v=4" alt="已合并的上游贡献：34 条 PR，覆盖 15 个项目" width="100%">
 </picture>
 
 <br>

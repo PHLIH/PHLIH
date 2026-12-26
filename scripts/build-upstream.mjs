@@ -256,7 +256,7 @@ function badges() {
 }
 
 // Bump when the strip's design changes: GitHub's image proxy caches by URL.
-const ASSET_V = "3";
+const ASSET_V = "4";
 
 const START = "<!-- upstream:start -->";
 const END = "<!-- upstream:end -->";
