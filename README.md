@@ -79,6 +79,8 @@
 </details>
 <!-- upstream:end -->
 
+<p align="center"><sub>另有 3 条 PraisonAI PR 由维护者关闭并以等价改动合入（#7055→#8125、#7923→#8124、#8172→#8185），实际落地 13 次。</sub></p>
+
 <h2 align="center">自己写的东西</h2>
 
 - [polycode-hub](https://github.com/PHLIH/polycode-hub) — 多源 Coding Agent 反代网关，额度耗尽自动换源
