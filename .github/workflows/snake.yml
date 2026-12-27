@@ -1,13 +1,12 @@
-name: bonsai
+name: snake
 
 on:
   schedule:
-    - cron: "0 3 * * *" # re-grow daily
+    - cron: "0 */12 * * *" # twice a day
   workflow_dispatch:
   push:
     paths:
-      - "scripts/crop-bonsai.mjs"
-      - ".github/workflows/bonsai.yml"
+      - ".github/workflows/snake.yml"
 
 permissions:
   contents: write
@@ -17,31 +16,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  grow:
+  play:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - uses: egorthinks/git-bonsai@v1
+      - uses: dahan8473/snake-and-commits@v1
         with:
-          output-dir: output
-          commit: false
-
-      # git-bonsai emits a 768x768 square; re-frame it so the tree fills the box.
-      - name: Re-frame the tree
-        run: node scripts/crop-bonsai.mjs
+          github_user: ${{ github.repository_owner }}
+          output: assets/snake.svg
+          theme: amber
+          frame: "true"
 
       - name: Commit when something changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output/
+          git add assets/snake.svg
           if git diff --cached --quiet; then
             echo "nothing to commit"
             exit 0
           fi
-          git commit -m "chore: tend the bonsai"
-          # The other workflow may push while this one runs; rebase and retry.
+          git commit -m "chore: replay the commit snake"
           for attempt in 1 2 3; do
             if git pull --rebase --autostash origin main && git push; then
               exit 0

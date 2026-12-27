@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="90" viewBox="0 0 495 90" role="img" aria-label="已合并 36 条 PR，覆盖 16 个项目">
+  <title>Upstream flow — 36 merged PRs across 16 projects</title>
+  <style>
+    .dot { animation: flow 2.2s linear infinite; }
+    @keyframes flow { 0%, 100% { opacity: .18; } 18% { opacity: 1; } }
+    @media (prefers-reduced-motion) { .dot { animation: none; opacity: .85; } }
+  </style>
+  <rect x="0.5" y="0.5" width="494" height="89" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+    <text x="28" y="24" fill="#64748B" font-size="10" font-weight="600" letter-spacing="1.6">UPSTREAM MERGED</text>
+    <text x="28" y="54" fill="#B45309" font-size="28" font-weight="700">36</text>
+    <text x="240" y="24" fill="#64748B" font-size="10" font-weight="600" letter-spacing="1.6">PROJECTS</text>
+    <text x="240" y="54" fill="#0F172A" font-size="28" font-weight="700">16</text>
+    <text x="467" y="54" text-anchor="end" fill="#64748B" font-size="12">30 open</text>
+    <rect class="dot" x="28" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:0.00s"/>
+    <rect class="dot" x="46" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:0.09s"/>
+    <rect class="dot" x="64" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:0.18s"/>
+    <rect class="dot" x="82" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:0.27s"/>
+    <rect class="dot" x="100" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:0.36s"/>
+    <rect class="dot" x="118" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:0.45s"/>
+    <rect class="dot" x="136" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:0.54s"/>
+    <rect class="dot" x="154" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:0.63s"/>
+    <rect class="dot" x="172" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:0.72s"/>
+    <rect class="dot" x="190" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:0.81s"/>
+    <rect class="dot" x="208" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:0.90s"/>
+    <rect class="dot" x="226" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:0.99s"/>
+    <rect class="dot" x="244" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:1.08s"/>
+    <rect class="dot" x="262" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:1.17s"/>
+    <rect class="dot" x="280" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:1.26s"/>
+    <rect class="dot" x="298" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:1.35s"/>
+    <rect class="dot" x="316" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:1.44s"/>
+    <rect class="dot" x="334" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:1.53s"/>
+    <rect class="dot" x="352" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:1.62s"/>
+    <rect class="dot" x="370" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:1.71s"/>
+    <rect class="dot" x="388" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:1.80s"/>
+    <rect class="dot" x="406" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:1.89s"/>
+    <rect class="dot" x="424" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:1.98s"/>
+    <rect class="dot" x="442" y="66" width="12" height="6" rx="3" fill="#A16207" style="animation-delay:2.07s"/>
+  </g>
+</svg>

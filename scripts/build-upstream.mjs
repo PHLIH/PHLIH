@@ -205,6 +205,33 @@ ${cardRows(t)}
 `;
 }
 
+function flowCard(t) {
+  const dots = Array.from({ length: 24 }, (_, index) => {
+    const delay = (index * 0.09).toFixed(2);
+    const x = PAD + index * 18;
+    return `    <rect class="dot" x="${x}" y="66" width="12" height="6" rx="3" fill="${t.bar}" style="animation-delay:${delay}s"/>`;
+  }).join("\n");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="90" viewBox="0 0 495 90" role="img" aria-label="已合并 ${merged.length} 条 PR，覆盖 ${projects.length} 个项目">
+  <title>Upstream flow — ${merged.length} merged PRs across ${projects.length} projects</title>
+  <style>
+    .dot { animation: flow 2.2s linear infinite; }
+    @keyframes flow { 0%, 100% { opacity: .18; } 18% { opacity: 1; } }
+    @media (prefers-reduced-motion) { .dot { animation: none; opacity: .85; } }
+  </style>
+  <rect x="0.5" y="0.5" width="494" height="89" rx="8" fill="${t.bg}" stroke="${t.border}"/>
+  <g font-family="${FONT}">
+    <text x="${PAD}" y="24" fill="${t.faint}" font-size="10" font-weight="600" letter-spacing="1.6">UPSTREAM MERGED</text>
+    <text x="${PAD}" y="54" fill="${t.accentHi}" font-size="28" font-weight="700">${merged.length}</text>
+    <text x="240" y="24" fill="${t.faint}" font-size="10" font-weight="600" letter-spacing="1.6">PROJECTS</text>
+    <text x="240" y="54" fill="${t.fg}" font-size="28" font-weight="700">${projects.length}</text>
+    <text x="467" y="54" text-anchor="end" fill="${t.faint}" font-size="12">${open.length} open</text>
+${dots}
+  </g>
+</svg>
+`;
+}
+
 function markdown() {
   const rows = projects
     .map((p) => {
@@ -256,7 +283,7 @@ function badges() {
 }
 
 // Bump when the strip's design changes: GitHub's image proxy caches by URL.
-const ASSET_V = "4";
+const ASSET_V = "5";
 
 const START = "<!-- upstream:start -->";
 const END = "<!-- upstream:end -->";
@@ -273,6 +300,7 @@ function replaceRegion(text, start, end, body) {
 
 for (const [name, t] of Object.entries(THEMES)) {
   writeFileSync(new URL(`../assets/upstream-${name}.svg`, import.meta.url), card(t));
+  writeFileSync(new URL(`../assets/flow-${name}.svg`, import.meta.url), flowCard(t));
 }
 
 const readmeUrl = new URL("../README.md", import.meta.url);
